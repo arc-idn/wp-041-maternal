@@ -1,0 +1,25 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+## The pathway of a mother in claims
+
+**Claims follow a mother through five steps of care, and the framework states what each step should show.** A pregnant woman's first contact with the scheme is at a Puskesmas, with a midwife, at a primary clinic (*fasilitas kesehatan tingkat pertama*, FKTP) or directly at a hospital. An FKTP receives a capitation payment and records some diagnoses and contacts. A referral sends the mother to a hospital or another referral facility (*fasilitas kesehatan rujukan tingkat lanjut*, FKRTL). The hospital records diagnoses, the stay, the INA-CBG procedure group and, for deliveries, the mode of birth. Outcomes appear as length of stay, discharge status and the verified amount paid. The pathway ends with a postnatal contact. @fig-framework shows the steps, the hypotheses from @tbl-hypotheses for each step and the care not recorded in claims.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**The pathway of care for a mother in JKN: five steps are recorded in claims and the rest is not.** Conceptual diagram, not an estimated model. Upper row: the steps of the pathway with the hypotheses of @tbl-hypotheses that concern the step. Middle row: what the claims record at the step. Dashed box: what no claim records. Source: this study."
+#| fig-width: 8
+#| fig-height: 4.6
+f_framework()
+```
+
+## Hypotheses
+
+**Eight hypotheses state what the claims should show if maternal care follows the pathway and the scheme reaches all mothers equally.** The hypotheses were written after the authors saw earlier results from the same data and are tested by description only. The paper does not claim prior registration of the hypotheses. The Discussion examines each hypothesis against the evidence (@sec-discussion-hyp).
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, the expectation in claims and the evidence the claims cannot supply"
+t_hypotheses()
+```
+
+*Note.* The hypotheses are discussed in @sec-discussion-hyp. *Source:* this study.

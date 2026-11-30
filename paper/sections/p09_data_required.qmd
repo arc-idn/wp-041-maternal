@@ -1,0 +1,13 @@
+# Data still required {#sec-data-required}
+
+**Five kinds of data would change what claims can show about maternal care.** Annual counts of women of reproductive age, by province, membership segment and age, would replace the fixed denominator, permit annual rates and provide a verified source for each year. Linking records from midwives and Puskesmas for antenatal care, normal delivery and postnatal care to claims would replace the claims proxies for antenatal and postnatal contacts. Parity, onset of labour, gestational age and the indication for caesarean delivery would allow a validated Robson classification. Deaths outside hospital, with causes recorded, would allow a maternal mortality ratio. District counts of obstetricians, midwives, beds and hospitals able to manage obstetric emergencies would allow comparison of the served rate with supply.
+
+**Eight gaps are named but not estimated.** @tbl-gaps lists the missing data for each gap.
+
+```{r}
+#| label: tbl-gaps
+#| tbl-cap: "Named gaps in the evidence, stated and not estimated"
+t_gaps()
+```
+
+*Note.* The list documents gaps for later analyses. *Source:* this study.

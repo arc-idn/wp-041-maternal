@@ -1,0 +1,138 @@
+# Appendix {.unnumbered}
+
+## A.1 Companion tables {#sec-appendix-companions .unnumbered}
+
+Each table lists the values shown in a Results figure for direct lookup.
+
+```{r}
+#| label: tbl-served-year
+#| tbl-cap: "Companion of @fig-served-year: mothers served for maternal care each year and the rate per 1,000 women of reproductive age, unit is unique mothers (regular sample)"
+TAB[["served-year"]]
+```
+
+```{r}
+#| label: tbl-strata
+#| tbl-cap: "Companion of @fig-strata: distribution of primary diagnostic groups, unit is unique mothers (cohort)"
+TAB[["strata"]]
+```
+
+```{r}
+#| label: tbl-coverage
+#| tbl-cap: "Companion of @fig-coverage: levels of care of the mothers, unit is unique mothers (regular sample)"
+TAB[["coverage"]]
+```
+
+```{r}
+#| label: tbl-referrer
+#| tbl-cap: "Companion of @fig-referrer: type of the referring facility, unit is inpatient claims of the mothers of the cohort"
+TAB[["referrer"]]
+```
+
+```{r}
+#| label: tbl-referral-geo
+#| tbl-cap: "Companion of @fig-referral-geo: geography of referral, unit is inpatient claims of the mothers of the cohort"
+TAB[["referral-geo"]]
+```
+
+```{r}
+#| label: tbl-outprov
+#| tbl-cap: "Companion of @fig-outprov: hospital care in another province by island of residence, unit is hospital episodes (regular sample)"
+TAB[["outprov"]]
+```
+
+```{r}
+#| label: tbl-setting
+#| tbl-cap: "Companion of @fig-setting: care setting and ownership of the facility, unit is hospital visits (cohort)"
+TAB[["setting"]]
+```
+
+```{r}
+#| label: tbl-los
+#| tbl-cap: "Companion of @fig-los: length of stay by primary diagnostic group, unit is inpatient episodes (cohort)"
+TAB[["los"]]
+```
+
+```{r}
+#| label: tbl-robson
+#| tbl-cap: "Companion of @fig-robson: generalised Robson proxy, unit is delivering mothers (cohort)"
+TAB[["robson"]]
+```
+
+```{r}
+#| label: tbl-pnc
+#| tbl-cap: "Companion of @fig-pnc: postnatal contacts by time window, unit is delivery episodes (cohort)"
+TAB[["pnc"]]
+```
+
+```{r}
+#| label: tbl-morbidity
+#| tbl-cap: "Companion of @fig-morbidity: obstetric conditions of served mothers, unit is unique mothers (sample, cohort)"
+TAB[["morbidity"]]
+```
+
+```{r}
+#| label: tbl-comorbid
+#| tbl-cap: "Companion of @fig-comorbid: non-obstetric conditions of served mothers, unit is unique mothers (sample, cohort)"
+TAB[["comorbid"]]
+```
+
+```{r}
+#| label: tbl-multimorbidity
+#| tbl-cap: "Companion of @fig-multimorbidity: number of non-obstetric conditions per mother, unit is unique mothers (cohort)"
+TAB[["multimorbidity"]]
+```
+
+```{r}
+#| label: tbl-cost-mode
+#| tbl-cap: "Companion of @fig-cost-mode: cost by mode of delivery, unit is delivery claims (cohort)"
+TAB[["cost-mode"]]
+```
+
+```{r}
+#| label: tbl-deserts
+#| tbl-cap: "Companion of @fig-deserts: the 12 provinces with the lowest served rate, unit is mothers served per 1,000 women of reproductive age (regular sample)"
+TAB[["deserts"]]
+```
+
+```{r}
+#| label: tbl-island
+#| tbl-cap: "Companion of @fig-island-cs: use of care and caesarean delivery by island, unit is unique mothers (cohort)"
+TAB[["island"]]
+```
+
+```{r}
+#| label: tbl-ci
+#| tbl-cap: "Companion of @fig-ci: concentration indices, unit is index (cohort)"
+TAB[["ci"]]
+```
+
+```{r}
+#| label: tbl-age-std
+#| tbl-cap: "Companion of @fig-age-std: age-standardised ratio by segment, unit is index (cohort)"
+TAB[["age-std"]]
+```
+
+## A.2 Where the exhibits of the earlier edition went {#sec-appendix-map .unnumbered}
+
+Every table and figure from the earlier edition is kept. @tbl-exhibit-map gives the new place of each exhibit; the earlier edition named each exhibit by the letter of a report section.
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and their place in this paper"
+t_exhibit_map()
+```
+
+*Note.* The paper adds the conceptual diagram (@fig-framework), the hypotheses table (@tbl-hypotheses), the headline findings table (@tbl-headline) and the table of what each number can bear (@tbl-reading). The paper adds the table of the referral number by year (@tbl-referral-year), the table of the hypotheses read against the evidence (@tbl-hypothesis-reading) and the table of the named gaps (@tbl-gaps). *Source:* this study.
+
+## A.3 Corrections and values that changed {#sec-appendix-changes .unnumbered}
+
+The engine in the earlier editions averaged 64-bit counts of visits. The average of 64-bit integers is cut to a whole number. @tbl-changes gives the means of visits per mother as printed in edition 4 and as computed from the patient table. No other count, share or cost changes: the 55 companion tables written by the render equal the tables of edition 4 except the two files holding these means.
+
+```{r}
+#| label: tbl-changes
+#| tbl-cap: "Means of visits per mother, as printed in the earlier edition and as computed from the patient table"
+t_changes()
+```
+
+*Note.* Unit: visits per mother, unweighted mean of the maternal cohort. *Source:* BPJS Kesehatan Sample Data, maternal cohort, 2015-2024.
+

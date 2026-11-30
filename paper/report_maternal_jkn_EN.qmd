@@ -1,0 +1,128 @@
+---
+title: "Maternal Care in Indonesia's National Health Insurance (JKN), 2015-2024"
+subtitle: "How many mothers are served, how mothers reach care and give birth, what the claims record about complications and costs, and whether care is equal"
+author: "ARC Research Center, Maternal Neonatal and Child Health"
+date: "2026-11-26"
+date-format: "[Edition 7,] D MMMM YYYY"
+pagetitle: "Maternal Care in Indonesia's National Health Insurance (JKN), 2015-2024 | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+Maternal care in Indonesia's National Health Insurance (JKN), 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open "5.1 Maternal Project.Rproj" (in the parent folder) in RStudio.
+  2. Open this file, analysis/report_maternal_jkn_EN.qmd, and press Render (or run quarto render report_maternal_jkn_EN.qmd in the
+     analysis folder). Output: analysis/report_maternal_jkn_EN.html. The numbers behind every exhibit go to analysis/outputs/tables/, one
+     workbook of them to analysis/outputs/tables_maternal_jkn.xlsx, and the register of every number in the text to analysis/outputs/_numbers.csv.
+     The render takes about two minutes and needs no database and no password.
+  The paper starts from the aggregate bundle of the engine (maternal_jkn_aggregates.rds, kept at its path because the manuscript build reads it
+  there) and from the raw hospital rows of the 390,307 mothers (data/hospital_claims.rds, written once by R/00_extract.R, which needs database
+  read access and is run by an authorised person). The render counts the tables of non-obstetric conditions again from the rows and checks the
+  rebuilt objects against the values printed in the earlier edition.
+
+FLOW
+  maternal_jkn_aggregates.rds              the 68 aggregate objects the engine wrote (list A), with the patient table (390,307 mothers) inside
+  data/hospital_claims.rds                 raw hospital claim rows of the mothers of the cohort, from R/00_extract.R
+  data/frozen/published_2026-07-03/        the printed tables and figure labels of the earlier edition that cannot be rebuilt or are checked against
+  R/04_setup.R                             packages, options, ARC style (R/arc_style.R)
+  R/05_load.R                              list A (R/01_bundle.R), the rebuilt objects (R/02_rebuilt_objects.R, R/arc_equity.R), the recount (R/g_scan.R,
+                                           R/03_recount_g2_g3.R) and the English labels
+  R/06_house.R                             chart colours (MNC maroon), chart theme, source lines, helper that writes the numbers behind every exhibit
+  R/07_text_helpers.R, R/08_numbers.R      number register of the text
+  R/09_exhibits.R, R/10_tables.R           every figure and every table of the paper, the conceptual diagram
+  R/11_workbook.R, R/12_revisions.R        companion workbook; rows of the revision history
+  sections/*.qmd                           the chapters of the paper
+  references.bib, R/apa.csl                the sources and their style
+  R/sql_engine/                            the database engine that wrote the aggregate objects (kept for the record)
+  outputs/                                 everything the render writes
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the
+# document), then runs the steps of the paper in order. Reads maternal_jkn_aggregates.rds, data/ and R/; writes outputs/.
+stopifnot(file.exists("report_maternal_jkn_EN.qmd"))
+source(file.path("R", "04_setup.R"))          # step 4: packages, options, ARC style
+source(file.path("R", "05_load.R"))           # step 5: list A, rebuilt objects, recount of the tables of conditions, English labels
+source(file.path("R", "06_house.R"))          # step 6: chart colours, chart theme, source lines, helper of the exhibits
+source(file.path("R", "07_text_helpers.R"))   # step 7: number register, table helper, run information
+source(file.path("R", "08_numbers.R"))        # step 8: every number quoted in the text, registered once
+source(file.path("R", "09_exhibits.R"))       # step 9: figures and tables of the earlier edition
+source(file.path("R", "10_tables.R"))         # step 10: tables and diagram of the paper
+source(file.path("R", "11_workbook.R"))       # step 11: companion workbook
+.bib <- sub("^@article\\{(.*),$", "\\1", grep("^@article", readLines("references.bib", warn = FALSE), value = TRUE))     # number of sources cited in the text
+.txt <- paste(unlist(lapply(c("report_maternal_jkn_EN.qmd", list.files("sections", full.names = TRUE)), readLines, warn = FALSE)), collapse = " ")
+N_REFS <- sum(vapply(.bib, function(k) grepl(paste0("@", k, "\\b"), .txt), logical(1)))
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%")   # vector figures
+```
+
+::: {.edition-line}
+**Edition 7, 26 November 2026.**
+
+**Author and analysis:** ARC Research Center, Maternal Neonatal and Child Health.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Say and colleagues attributed `r N$say_haem$text` of maternal deaths worldwide between 2003 and 2009 to haemorrhage, `r N$say_hyp$text` to hypertensive disorders and `r N$say_sepsis$text` to sepsis [@say2014]. The national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), covers most Indonesian women. Little is known from JKN claims about how many mothers the scheme serves over time, how mothers reach care and give birth, which complications and costs the claims record, or whether care is equal between regions and membership segments. The analysis described maternal care in JKN claims from 2015 to 2024. Eight questions covered the size and trend of the served population, the profile and geography of mothers, the pathway of care, reasons for hospital care, delivery alongside antenatal and postnatal care, complications and deaths, spending and inequality.
+
+**Methods.** The analysis used two parts of the BPJS Kesehatan Sample Data. The regular sample, about one per cent of members and weighted to national projections, supported trends and rates per 1,000 women of reproductive age. A maternal cohort of `r N$n_cohort$text` mothers with a maternal hospital claim provided cross-sectional detail. A maternal claim carried an ICD-10 code from O00 to O99, a code for the supervision of pregnancy, or a delivery group of the Indonesian case-base groups (INA-CBG). The analysis described mothers served each year, deliveries and mode of delivery, level of care and referral, and antenatal and postnatal contacts. The analysis also described obstetric conditions and deaths recorded in hospital, hospital spending based on the verified amount, and inequality by membership segment, province and island. The descriptive analysis examines the exhibits against eight hypotheses.
+
+**Findings.** The weighted number of mothers served rose from `r N$w15$text` in 2015 to `r N$w24$text` in 2024 after a fall of `r N$pand_drop$text` from 2019 to 2021. JKN paid for `r N$deliv24$text` hospital deliveries in 2024. The caesarean ratio among deliveries paid in hospital rose from `r N$cs17$text` in 2017 to `r N$cs24$text` in 2024. Caesarean delivery accounted for `r N$cs_cost_share$text` of spending on the cohort's delivery claims. Mothers aged 25 to 34 years made up `r N$age2534$text` of the cohort, compared with `r N$age2534_wra$text` of women of reproductive age. Claims recorded four or more antenatal contacts for `r N$anc_k4$text` of the delivery episodes and a postnatal contact for `r N$pnc_any$text`. Claims recorded obstructed labour for `r N$morb_obstr$text` of the mothers and severe pre-eclampsia or eclampsia for `r N$morb_spe$text`. A non-obstetric condition was recorded for `r N$mm_any$text` of the mothers. Claims recorded `r N$death_n$text` deaths in hospital, a proxy of `r N$death_ratio$text` per 100,000 JKN deliveries. Maternal hospital spending rose from IDR `r N$cost15$text` billion in 2015 to IDR `r N$cost24$text` billion in 2024. The served rate for the self-paying segment was `r N$seg_ratio$text` times the rate for the regionally subsidised segment. For mothers in Maluku and Papua, `r N$out_mp$text` of hospital episodes took place in another province.
+
+**Interpretation.** **JKN pays for a large and growing volume of hospital care around childbirth, and two in three deliveries paid by the scheme are caesarean.** Mothers in the east and in the subsidised segments are reached least. The number served is a lower bound on need because mothers who do not reach a claiming facility are absent. Claims capture only part of antenatal and postnatal care outside hospital and record neither clinical indications for caesarean delivery nor deaths outside hospital. The delivery series start in 2017. Five tables retain values from an earlier calculation of the same data, without recomputation for the report. Four indicators would show whether maternal care improves. The indicators are the share of delivery episodes with four or more antenatal contacts, the caesarean ratio by Robson group and province, the share of hospital episodes served in another province, and the served rate per 1,000 women of reproductive age by province and segment.
+
+**Keywords:** maternal health; national health insurance; claims data; caesarean section; antenatal care; health care costs; health inequality; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.5 Revision history {#sec-appendix-revisions .unnumbered}
+
+**The paper is revised in numbered editions, and the table lists what changed in each edition.** The table numbers in the rows of the earlier editions are the numbers of those editions (Appendix A.2).
+
+```{r}
+#| label: revision-history
+#| results: asis
+#| echo: false
+# Revision history table. Editions 1 to 4 are as published; the row of edition 5 lists the changes of the text, old to new, with the new figures
+# read from the number register. Reads R/12_revisions.R; writes nothing.
+source(file.path("R", "12_revisions.R"))
+cat(paste(c("| Edition | Date | What changed |", "|---|---|---|", ROWS_OLD, row5, row6, row7), collapse = "\n"), "\n")
+```
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbook (outputs/tables_maternal_jkn.xlsx).
+write_numbers()
+write_workbook()
+```

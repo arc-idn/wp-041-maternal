@@ -1,0 +1,73 @@
+# Data {#sec-data}
+
+## Source, cohort and weights {#sec-data-cohort}
+
+**The analysis uses two parts of the BPJS Kesehatan Sample Data for 2015 to 2024 to answer questions suited to each sampling design.** The regular sample is a one per cent household sample of members, with `r N$reg_indiv$text` individuals in `r N$reg_hh$text` families. Because the regular sample contains primary-care (FKTP) and hospital (FKRTL) claims for the same members, the regular sample supports trends, annual counts and rates per 1,000 women of reproductive age. Members with maternal claims are sampled individually for the maternal cohort. The cohort holds `r N$n_member_cohort$text` sampled members. Of the sampled members, `r N$n_fkrtl_any$text` have a hospital claim of any cause. The cohort has no primary-care table. The maternal cohort provides cross-sectional detail on mothers' profiles, diagnoses, stays, referral, mode of delivery, morbidity and spending. Every count is weighted with the member's sample weight (variable PSTV15); PSTV15 projects the sample to all members.
+
+**A mother is a woman with at least one claim meeting the maternal case definition, and the maternal cohort holds `r N$n_cohort$text` mothers with a maternal hospital claim.** A claim meets the definition if any of the five diagnosis fields (FKL15A, FKL16, FKL17A, FKL18 and SDX) carries an ICD-10 code from O00 to O99. A claim also qualifies if the claim records pregnancy supervision (Z34, Z3A, Z32 to Z37 or Z39), an INA-CBG delivery group (O-6-1x or O-7-1x), or an obstetric clinic visit (FKL11 equal to 6). For primary-care claims, the analysis uses the diagnosis field FKP15. The case definition excludes family planning (Z30 and Z31) and newborn care (Z38). @tbl-cohort-flow and @fig-cohort-flow both show the steps from sampled members of the cohort to the `r N$n_cohort$text` mothers. The weighted number of mothers in the cohort is `r N$w_cohort$text`. The oversample weights describe the composition of mothers. National annual volume falls outside the scope of the cohort weights (@sec-methods-units).
+
+```{r}
+#| label: tbl-cohort-flow
+#| tbl-cap: "Flow from sampled members of the maternal cohort to mothers with a maternal hospital claim, unit is unique mothers (sample)"
+TAB[["cohort-flow"]]
+```
+
+*Note.* Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024.
+
+```{r}
+#| label: fig-cohort-flow
+#| fig-cap: "**Four in five sampled members of the maternal cohort with a hospital claim are mothers with a maternal claim.** Unique mothers (sample) at each step of the flow from the sampled members of the cohort to the mothers of the analysis. Companion: @tbl-cohort-flow. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024."
+#| fig-width: 8
+#| fig-height: 3.2
+FIG[["cohort-flow"]]
+```
+
+## Definitions and measures {#sec-data-defs}
+
+**The units are the unique mother, the claim or visit, and the delivery episode.** Profiles, equity and deaths count each unique mother once. A claim, visit or episode represents a single service event for measures of volume, spending and INA-CBG groups. A delivery episode is a birth anchored on a hospital delivery claim and serves as the unit for antenatal and postnatal contacts, mode of delivery and length of stay. Each table and figure states the unit.
+
+**The INA-CBG delivery group on the hospital claim identifies the mode of delivery.** A claim in group O-6-10 or O-7-10 indicates a caesarean delivery, while a claim in group O-6-11, O-6-12 or O-6-13 indicates a vaginal delivery. The caesarean ratio is the share of caesarean claims among all delivery claims. Normal deliveries at midwives and in primary care are absent from the INA-CBG, so the caesarean ratio applies only to deliveries paid in hospital.
+
+**The most severe maternal condition ever recorded determines the single primary diagnostic group for each mother.** The priority order starts with eclampsia and severe pre-eclampsia (O11, O14, O15), and obstetric haemorrhage (O44 to O46, O67, O72). Next come gestational hypertension and mild pre-eclampsia, sepsis and puerperal complications, abortive and ectopic pregnancy, and obstructed labour. Other complications, delivery and routine antenatal care come last.
+
+**Antenatal and postnatal contact measures are claims proxies.** For each delivery episode, the antenatal measure counts distinct days with an antenatal contact (a code O or a code for pregnancy supervision) in the 300 days before delivery. Four or more contact days define a K4 proxy, and six or more define a K6 proxy. The analysis assigns trimesters from days before delivery using a 40-week anchor. The postnatal proxy is a contact coded Z39 or carrying a puerperal diagnosis within 42 days after discharge. Midwives and primary care can provide antenatal and postnatal care without a hospital claim, so both proxies are lower bounds.
+
+**The scans for obstetric conditions and other diseases use three-character ICD-10 codes on each mother's hospital claims and both give lower bounds.** The obstetric-conditions scan uses the admission diagnosis (FKL15A), the second diagnosis (FKL17A) and the secondary diagnoses (SDX), with the primary diagnosis field (FKL16) used only for anaemia in pregnancy. The other-diseases scan uses FKL15A and SDX. Neither scan uses FKL18, and FKL15A is empty in 2015 and 2016. A hospital death is an admission with death as the discharge status (FKL14 equal to 3). The near-miss proxy counts inpatient claims for eclampsia and severe pre-eclampsia, obstetric haemorrhage or sepsis with the INA-CBG's highest severity level (FKL23 equal to 4) or with death as the discharge status.
+
+**Every rupiah figure uses BPJS Kesehatan's verified amount (FKL48). Figures exclude the amount claimed by the hospital.**
+
+## What the data checks found {#sec-data-checks}
+
+**The cohort is seeded on a frame year, so annual cohort counts reflect how the sample was drawn and cannot describe the course of care.** Cohort members were drawn individually and seeded on a frame year between 2018 and 2024. Of the cohort members, `r N$seed_share$text` have a seed year between 2018 and 2022 (@fig-seed). The regular sample contains `r N$reg_per_hh$text` individuals per family, compared with `r N$coh_per_hh$text` in the cohort (@tbl-design). The cohort is therefore not a household sample. Every trend and population rate in the paper comes from the regular sample.
+
+```{r}
+#| label: tbl-design
+#| tbl-cap: "The two samples of the paper, unit is sampled individuals and families"
+TAB[["design"]]
+```
+
+```{r}
+#| label: fig-seed
+#| fig-cap: "**Members of the maternal cohort pile up in the seed years 2018 to 2022.** Sampled members of the cohort by the year in which the member was drawn (variable PSTV16). Per-year counts of the cohort are not an incidence trend. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024."
+#| fig-width: 12
+#| fig-height: 4.6
+FIG[["seed"]]
+```
+
+**Recounts from raw hospital rows reproduce the values of two tables from an earlier calculation of the same data.** The recount used `r N$raw_rows$text` hospital claim rows for the `r N$n_cohort$text` mothers to calculate the distribution of the number of non-obstetric conditions per mother and the pairs of conditions. The recount treated a missing diagnosis field as no diagnosis. The rows reproduce every count of the table of conditions, and the recount differs from the earlier values in `r N$g23_diff$text` cells. A recount treating a missing field as a missing value gives the same result because no mother lacks a diagnosis field. Mothers with three or more conditions have `r N$g23_excess$text` conditions beyond the third. The excess is the difference between the `r N$cond_total$text` conditions in the table of conditions and the `r N$cond_counted3$text` conditions obtained by counting exactly three for each mother in the group with three or more.
+
+**Thirteen tables of an earlier calculation of the same data are not available in the present data, and five of the thirteen keep their earlier values.** The analysis reconstructed six tables from the summary tables and obtained the same values as the earlier calculation. The six cover service deserts (the 12 provinces of the earlier table), two membership-segment gradients in ever being inpatient and ever delivering by caesarean, and three concentration indices. The concentration indices match the earlier values of 0.075, 0.008 and 0.038. The two gradients use the earlier table's chi-square statistic and Cramer's V. The analysis recounted two tables from the raw rows. The other five were not recomputed because the source rows and earlier calculation are unavailable for this report. The five cover the district of residence against the district of the hospital, hospital care in another province, annual spending in the regular sample, the age-standardised ratios and the validation checks. The paper lists the values of the five tables from the earlier calculation. The analysis read annual spending from 2015 to 2023 from the earlier figure to the nearest billion rupiah and computed the 2024 value.
+
+**The mean number of visits per mother is `r N$eq_vis_np$text` for the non-PBI segments and `r N$eq_vis_pbi$text` for the PBI segments.** The analysis uses the patient table to calculate unweighted means for cohort mothers. An earlier calculation of the same data truncated the means to whole numbers and therefore reported 3 and 2 visits. @tbl-island shows the means by island, and @sec-rq8-segments gives the means by segment.
+
+**The summary tables passed `r N$val_ok$text` of `r N$val_n$text` arithmetic checks.** @tbl-validator lists the checks. The strata sum to the cohort total, and weighted counts are at least as large as sample counts. For each characteristic, percentages sum to about 100 among mothers and among all women (@tbl-table1), and the mothers with a maternal claim are not fewer than the analytic cohort. The shares of spending are monotone, the served rates are non-negative, and shares of obstetric conditions and other diseases use the mothers whose claims the analysis scanned as the denominator. The caesarean-ratio check displays an expected value of 0, but the status is OK because the check tests the range from 0 to 100.
+
+```{r}
+#| label: tbl-validator
+#| tbl-cap: "Consistency checks of the summary tables"
+TAB[["validator"]]
+```
+
+*Note.* A status of OK means the check passed. WRA means women of reproductive age (15 to 49 years). *Source:* this study.
+
+**Recording of delivery groups, diagnosis fields and the referral link varies by year.** The regular sample records no delivery group in 2015 and 2016, so the series for deliveries and the caesarean ratio start in 2017. The admission diagnosis (FKL15A) is empty in 2015 and 2016, so the lists of obstetric conditions and other diseases rely solely on secondary diagnoses for both years. Few admissions before 2018 have a recorded referral from primary care (@sec-rq3-referral). No verified source available for the report gives the number of women of reproductive age for each year. The annual rates therefore divide the mothers served in a year by one fixed denominator of `r N$wra_total$text` women (@sec-methods-units).

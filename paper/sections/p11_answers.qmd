@@ -1,0 +1,17 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1, size and trend.** The weighted number of mothers served rose from `r N$w15$text` in 2015 to `r N$w24$text` in 2024 after falling by `r N$pand_drop$text` from 2019 to 2021. JKN paid for `r N$deliv24$text` deliveries in 2024. The caesarean ratio rose from `r N$cs17$text` in 2017 to `r N$cs24$text` in 2024.
+
+**RQ2, profile and geography.** Mothers aged 25 to 34 years make up `r N$age2534$text` of the cohort, versus `r N$age2534_wra$text` of women of reproductive age. Of served mothers, `r N$java_c$text` live in Java and `r N$mp_c$text` in Maluku and Papua, home to `r N$mp_w$text` of women of reproductive age.
+
+**RQ3, pathway.** Of mothers in the regular sample, `r N$cov_one$text` appear at only one level of care. Hospitals are the referring facility for `r N$ref_hosp$text` of inpatient claims with a recorded referrer. Of hospital episodes, `r N$res_cross_prov$text` occurred in another province, compared with `r N$out_mp$text` for mothers from Maluku and Papua.
+
+**RQ4, reasons for care.** Other pregnancy complications (`r N$st_other$text`) and delivery with routine antenatal care (`r N$st_deliv$text`) account for two thirds of mothers, while obstructed labour accounts for `r N$st_obstr$text`. Mean length of stay ranges from `r N$los_lo$text` to `r N$los_hi$text` days. General hospitals provide `r N$set_gen$text` of visits.
+
+**RQ5, delivery, antenatal and postnatal care.** The caesarean ratio is `r N$cs_coh$text` among weighted deliveries in the cohort and ranges from `r N$csp_lo$text` to `r N$csp_hi$text` across provinces. Claims record four or more antenatal contacts for `r N$anc_k4$text` of delivery episodes and a postnatal contact for `r N$pnc_any$text`.
+
+**RQ6, complications, comorbidity and deaths.** Obstructed labour (`r N$morb_obstr$text`) and premature rupture of membranes (`r N$morb_prom$text`) are the most frequently recorded obstetric conditions. Claims record a non-obstetric condition for `r N$mm_any$text` of mothers and `r N$death_n$text` deaths in hospital, an undercount of maternal deaths.
+
+**RQ7, spending.** Spending rose from IDR `r N$cost15$text` billion in 2015 to IDR `r N$cost24$text` billion in 2024. Caesarean deliveries account for `r N$cs_cost_share$text` of spending on delivery claims, and the costliest 10% of mothers account for `r N$par10$text` of total cohort spending.
+
+**RQ8, inequality.** The self-paying segment's served rate is `r N$seg_ratio$text` times the PBI APBD rate, and Aceh's is `r N$papua_aceh$text` times Papua's. The concentration index for ever being admitted is `r N$ci_inp$text`.

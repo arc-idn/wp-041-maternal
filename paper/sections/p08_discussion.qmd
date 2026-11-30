@@ -1,0 +1,53 @@
+# Discussion {#sec-discussion}
+
+## Principal findings {#sec-discussion-main}
+
+**JKN pays for a growing volume of hospital care around childbirth, and two in three deliveries paid by the scheme are caesarean.** The weighted number of mothers served rose `r N$w_fold$text`-fold from 2015 to 2024 after falling by `r N$pand_drop$text` during the pandemic. Deliveries paid by JKN rose `r N$deliv_fold$text`-fold from 2017 to 2024. The caesarean ratio rose from `r N$cs17$text` in 2017 to `r N$cs24$text` in 2024. The mean claim for a caesarean delivery is `r N$cost_ratio$text` times the mean for a vaginal delivery, so caesarean deliveries account for `r N$cs_cost_share$text` of spending on delivery claims in the cohort.
+
+**Claims record antenatal and postnatal care incompletely. The sparse records are more a limit of the data than a finding about care.** Claims record no antenatal contact for `r N$anc_zero$text` of delivery episodes and four or more antenatal contacts for `r N$anc_k4$text`. Claims record a postnatal contact for `r N$pnc_any$text` of delivery episodes. Primary care and midwives provide antenatal and postnatal care under capitation without a hospital claim, so claims cannot show how much care mothers receive outside hospital.
+
+**Hospital care concerns complications and obstructed labour as well as normal delivery, and a few mothers die in hospital.** Claims record obstructed labour for `r N$morb_obstr$text` of mothers, severe pre-eclampsia or eclampsia for `r N$morb_spe$text` and postpartum haemorrhage for `r N$morb_pph$text`. Maternal claims record `r N$death_n$text` deaths in hospital. The resulting proxy of `r N$death_ratio$text` per 100,000 JKN deliveries is an undercount.
+
+**Care differs between provinces and membership segments, while the differences among mothers already served are small.** The served rate is `r N$seg_ratio$text` times as high in the self-paying segment as in PBI APBD and `r N$papua_aceh$text` times as high in Aceh as in Papua. Of the hospital episodes among mothers from Maluku and Papua, `r N$out_mp$text` took place in another province. Among mothers served, the concentration indices range from `r N$ci_inp$text` to `r N$ci_vis$text`.
+
+## Comparison with other studies {#sec-discussion-compare}
+
+**The caesarean ratio of the regular sample agrees with the ratio from a study of hospital claims from 2022 and 2023. Both ratios are far above the worldwide rate.** The weighted ratio is `r N$cs22$text` in 2022 and `r N$cs23$text` in 2023, and the study found about `r N$putri_cs$text` in JKN referral hospitals [@putri2026]. Worldwide, `r N$betran_cs$text` of women gave birth by caesarean in 2010 to 2018 [@betran2021]. The JKN ratio is among deliveries paid in hospital, and the claims study states that JKN covers medically indicated caesarean sections [@putri2026]. The claims hold no clinical indication, so the analysis cannot say how many caesarean deliveries are indicated.
+
+**Previous caesarean and abnormal presentation almost always end in caesarean, in agreement with the Robson classification in other countries.** In the claims, `r N$rob_r5_share$text` of delivering mothers have a previous caesarean, and `r N$rob_r5_cs$text` of mothers with a previous caesarean deliver by caesarean. A study in 21 countries found women with a previous caesarean to be an increasingly important determinant of the overall rate in countries with a medium or low Human Development Index [@vogel2015].
+
+**The obstetric conditions recorded in claims include the leading causes of maternal death worldwide.** Claims for mothers in the cohort record hypertension in pregnancy (`r N$morb_htn$text`), obstetric haemorrhage and sepsis, and the global study attributed `r N$say_hyp$text`, `r N$say_haem$text` and `r N$say_sepsis$text` of maternal deaths worldwide to the same groups, respectively [@say2014]. Claims record anaemia in pregnancy for `r N$morb_anaemia$text` of mothers, while an estimated `r N$stevens_anaemia$text` of pregnant women worldwide were anaemic in 2011 [@stevens2013]. Claims record anaemia as coded by facilities and do not measure anaemia prevalence.
+
+**Surveys of households associate JKN with more antenatal care and more delivery in hospital, and claims cannot test the association.** Insured women were `r N$lee_hosp$text` more likely than uninsured women to deliver at a hospital [@lee2023], and the introduction of JKN was associated with higher crude coverage of antenatal care [@marthias2022; @anindya2020]. Claims show the care JKN pays for and include no uninsured women for comparison.
+
+**The fall in service use in 2020 and 2021 is smaller in claims for maternal care than in the review of services overall.** The number of mothers served fell by `r N$pand_drop$text`, while the review found a median reduction of `r N$moy_all$text` in services overall [@moynihan2021].
+
+## Interpretation by hypothesis {#sec-discussion-hyp}
+
+**The claims agree with all eight hypotheses. The agreement is descriptive because the authors saw earlier results from the same data before writing the hypotheses.** @tbl-hypothesis-reading compares each hypothesis with the evidence.
+
+```{r}
+#| label: tbl-hypothesis-reading
+#| tbl-cap: "The eight hypotheses read against the evidence of the Results"
+t_hyp_reading()
+```
+
+*Note.* The table describes recorded contact and does not test the hypotheses. *Source:* this study.
+
+## Limitations {#sec-discussion-limits}
+
+**Every figure describes a served population, and the claims cannot measure the coverage of maternal care in the community.** Claims do not record mothers who do not reach a claiming facility, antenatal and postnatal care given without a claim, home births or deaths outside hospital. The proxies for antenatal and postnatal contacts and Robson groups, and the near-miss proxy, use codes. Each proxy is a lower bound or an approximation.
+
+**The two samples answer different questions, and the weights of the maternal cohort give composition, not national volume.** The cohort is seeded on a frame year, so counts per year in the cohort are not a trend. The weighted mothers in the cohort (`r N$w_cohort$text`) are not comparable with mothers served nationally in a year (`r N$w24$text` in 2024). Each caption states whether the share is of sampled mothers or claims, or is weighted. The caesarean ratio is `r N$cs_coh$text` weighted and `r N$cs_coh_s$text` in the sample.
+
+**The delivery series start in 2017 and the diagnosis scans are lower bounds. Five tables retain values from an earlier calculation.** In 2015 and 2016, claims record no delivery group and the admission diagnosis is empty. The tables on the district of residence versus the district of the serving hospital, hospital care in another province, annual spending, age-standardised ratios and arithmetic checks retain earlier values from the same data because the source rows are unavailable for the report. Spending from 2015 to 2023 comes from the earlier figure.
+
+**The two measures of referral from primary care differ.** Claims list a referral number from primary care for `r N$ref_inp_fktp$text` of maternal inpatient admissions in the cohort. By comparison, a Puskesmas is the type of referrer for `r N$ref_pusk$text` of the mothers' inpatient claims with a type recorded. The analyses of type of referrer and geography of referral use all inpatient claims of mothers in the cohort, including admissions for other reasons. The claims cannot identify the measure closer to the true share of referrals.
+
+**The annual rates divide by one fixed denominator, and the membership segment is the only proxy of socioeconomic position.** The annual served rate follows the same trend as the count. The concentration indices rank five segments and not individuals, and the claims carry no household wealth. The data cannot separate disease, access, diagnosis, coding and claim completeness. Every statement about a group served less refers to lower recorded contact. Spending is nominal and projected using the claim weight.
+
+## Implications for JKN and programme monitoring {#sec-discussion-impl}
+
+**Five indicators from the claims would show whether maternal care under JKN improves.** Once contacts with midwives and in primary care are linked to claims, the shares of delivery episodes with four or more antenatal contacts and with a first contact in the first trimester would show whether antenatal care reaches mothers by segment and island. The caesarean ratio by Robson group, hospital class and province would show where the ratio can be reduced and where surgical capacity is short. The share of hospital episodes served in another province, by island, would show mothers' travel to hospital. The served rate per 1,000 women of reproductive age by province and segment, using annual denominators, would show whether regional and segment gaps narrow. Recorded deaths in hospital by cause, alongside the near-miss proxy, would show the severity of complications reaching hospital.
+
+**The claims point to the provinces of Maluku and Papua and to the subsidised segments as the first places to look.** Papua, Maluku and Maluku Utara have the lowest served rates in the country, and `r N$out_mp$text` of hospital episodes for mothers in Maluku and Papua take place in another province. The two subsidised segments account for smaller shares of served mothers than of women of reproductive age (indices of `r N$ri_apbn$text` and `r N$ri_apbd$text`). The analysis interprets the pattern as an association between recorded contact and membership. The claims cannot establish a cause.

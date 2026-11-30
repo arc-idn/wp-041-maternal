@@ -1,0 +1,576 @@
+# Results {#sec-results}
+
+**The results answer the eight research questions in order.** @tbl-headline summarises eight main findings and names the section explaining each finding in the last column. Each caption states the unit and whether the exhibit uses the regular sample or the maternal cohort. The companion tables in Appendix A.1 give the chart values.
+
+```{r}
+#| label: tbl-headline
+#| tbl-cap: "Eight findings of the paper"
+t_headline()
+```
+
+*Note.* Spending uses the verified amount (FKL48). Cohort shares are weighted unless the row states otherwise. *Source:* BPJS Kesehatan Sample Data, 2015-2024; weighted by PSTV15.
+
+**In 2024, JKN served `r N$w24$text` mothers and paid for `r N$deliv24$text` deliveries. The caesarean ratio among the deliveries was `r N$cs24$text`, and hospital maternal spending was IDR `r N$cost24$text` billion.** The five cards show the 2024 headline numbers from the regular sample. The sample records `r N$deaths24$text` deaths in hospital on maternal admissions in 2024, an undercount of maternal deaths (@sec-rq6-deaths).
+
+```{r}
+#| label: exec-cards
+EXEC_CARDS
+```
+
+## RQ1: How many mothers does JKN serve, and how has the number changed? {#sec-results-rq1}
+
+### Mothers served each year {#sec-rq1-trend}
+
+**The weighted number of mothers served rose from `r N$w15$text` in 2015 to `r N$w24$text` in 2024, fell in 2020 and 2021, then rose above the 2019 level from 2022.** The regular sample grew from `r N$raw15$text` mothers in 2015 to `r N$raw24$text` in 2024 (@fig-served-year, @tbl-served-year). The weighted count rose `r N$w_fold$text`-fold. The served rate rose from `r N$rate15$text` to `r N$rate24$text` per 1,000 women of reproductive age. The denominator is one fixed count of women, so the served rate follows the count's trend (@sec-methods-units). The claims cannot separate growth in membership from growth in the share of mothers who use covered care.
+
+```{r}
+#| label: fig-served-year
+#| fig-cap: "**The weighted number of mothers served fell in 2020 and 2021 and exceeded the level of 2019 from 2022.** Weighted unique mothers served for maternal care in each year. The shaded band marks the pandemic years 2020 and 2021. Companion: @tbl-served-year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 12
+#| fig-height: 5.5
+FIG[["served-year"]]
+```
+
+**The pandemic years lowered the number of mothers served by `r N$pand_drop$text` from 2019 to 2021.** The weighted number fell from `r N$w19$text` in 2019 to `r N$w21$text` in 2021, then rose to `r N$w22$text` in 2022. A systematic review found a median reduction of `r N$moy_all$text` in health services overall during the pandemic [@moynihan2021]. The number of mothers served fell by much less than the review's median reduction. A meta-analysis found more maternal deaths and more stillbirths during the pandemic than before [@chmielewska2021]. The claims cannot show whether mothers who did not appear in 2020 and 2021 had less illness or deferred care.
+
+### Deliveries and the caesarean ratio {#sec-rq1-delivery}
+
+**JKN paid for `r N$deliv24$text` deliveries in 2024, `r N$deliv_fold$text` times the `r N$deliv17$text` deliveries of 2017. The caesarean ratio of the deliveries rose from `r N$cs17$text` in 2017 to `r N$cs24$text` in 2024.** The regular sample records no delivery group in 2015 and 2016 (@sec-data-checks), so both series start in 2017 (@fig-deliv-vol, @fig-cs-trend). The caesarean ratio was lowest in 2018 (`r N$cs18$text`), rose each year through 2023 (`r N$cs23$text`), then fell in 2024 (`r N$cs24$text`). Caesarean deliveries account for `r N$cs_growth$text` of delivery growth from 2017 to 2024.
+
+```{r}
+#| label: fig-deliv-vol
+#| fig-cap: "**Caesarean deliveries account for most of the growth in deliveries paid by JKN.** Weighted deliveries paid by JKN each year, with the caesarean deliveries among them (INA-CBG delivery groups). Normal vaginal deliveries at midwives and at primary care are not in the INA-CBG. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 12
+#| fig-height: 5
+FIG[["deliv-vol"]]
+```
+
+```{r}
+#| label: fig-cs-trend
+#| fig-cap: "**The caesarean ratio of JKN deliveries rose from 2018 to 2023 and stays far above the reference range of 10 to 15%.** Caesarean deliveries as a weighted share of all INA-CBG deliveries in each year. The shaded band marks the range of 10 to 15% proposed in 1985. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 12
+#| fig-height: 5.5
+FIG[["cs-trend"]]
+```
+
+**The ratio is a ratio among deliveries paid in hospital, so the ratio is an upper bound of the ratio in the population.** Capitation pays for deliveries at midwives and at primary care, outside INA-CBG (@sec-data-defs). The reference range of 10 to 15% dates to 1985, and the 2015 World Health Organization statement sets no target rate [@betran2016].
+
+## RQ2: Who are the mothers, and where do the mothers live? {#sec-results-rq2}
+
+### Who the mothers are {#sec-rq2-profile}
+
+**Served mothers are concentrated at ages 25 to 34 and in the wage-earner and self-paying segments.** Mothers aged 25 to 34 are `r N$age2534$text` of the cohort and `r N$age2534_wra$text` of women of reproductive age. Mothers aged 40 years or more are `r N$age40$text` of the cohort and `r N$age40_wra$text` of the women (@tbl-table1). The wage-earner segment (PPU) accounts for `r N$ppu_c$text` of the cohort and `r N$ppu_w$text` of the women, while the self-paying informal segment (PBPU) accounts for `r N$pbpu_c$text` and `r N$pbpu_w$text`. The two subsidised segments (PBI APBN and PBI APBD) make up `r N$sub_c$text` of the cohort and `r N$sub_w$text` of the women. Mothers in ward class III are `r N$c3_c$text` of the cohort and `r N$c3_w$text` of the women. Java accounts for `r N$java_c$text` of the cohort and `r N$java_w$text` of the women, while Maluku and Papua account for `r N$mp_c$text` of the cohort and `r N$mp_w$text` of the women.
+
+```{r}
+#| label: tbl-table1
+#| tbl-cap: "Characteristics of served mothers against women of reproductive age, weighted column percentages"
+TAB[["table1"]]
+```
+
+*Note.* FKRTL and Overall show the same values because every mother in the cohort has a maternal hospital claim. The comparison column covers women of reproductive age (15 to 49 years) in the regular sample. Sample sizes are `r N$n_cohort$text` mothers for the first two columns and `r N$n_wra_raw$text` women for the comparison. *Source:* BPJS Kesehatan Sample Data, 2015-2024; weighted by PSTV15.
+
+**Mothers aged 25 to 29 years are the largest age group, while few mothers are younger than 20 years.** Mothers aged 25 to 29 make up `r N$age2529$text` of the cohort, mothers younger than 20 `r N$age_u20$text`, and mothers aged 35 years or more `r N$age35p$text` (@fig-age).
+
+```{r}
+#| label: fig-age
+#| fig-cap: "**Mothers aged 25 to 29 years are the largest age group of the cohort.** Weighted unique mothers by age at the first maternal contact, with the share of the cohort above each bar. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 11
+#| fig-height: 4.8
+FIG[["age"]]
+```
+
+### Where the mothers live {#sec-rq2-geo}
+
+**Java holds `r N$java_c$text` of the served mothers, and Maluku and Papua hold `r N$mp_c$text`.** Sumatera accounts for `r N$sum_c$text`, Sulawesi `r N$sul_c$text`, Kalimantan `r N$kal_c$text` and Bali and Nusa Tenggara `r N$bnt_c$text` (@tbl-geo-island). Jawa Barat, Jawa Tengah and Jawa Timur together account for `r N$java3$text` of the served mothers (@fig-geo-prov). Of the 20 districts with the most served mothers, `r N$java_districts$text` are in Java (@tbl-districts).
+
+```{r}
+#| label: fig-geo-prov
+#| fig-cap: "**Jawa Barat, Jawa Tengah and Jawa Timur hold the most served mothers.** Weighted unique mothers of the 20 provinces with the most served mothers, with the share of the cohort, coloured by island. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12
+#| fig-height: 7
+FIG[["geo-prov"]]
+```
+
+```{r}
+#| label: tbl-geo-island
+#| tbl-cap: "Distribution of served mothers by island, unit is unique mothers (cohort)"
+TAB[["geo-island"]]
+```
+
+*Note.* The last row lists 99 sampled mothers with unknown residence. *Source:* BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: tbl-districts
+#| tbl-cap: "The 20 districts and cities with the most served mothers, unit is unique mothers (cohort)"
+TAB[["districts"]]
+```
+
+*Note.* BPS codes identify districts and cities. *Source:* BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15.
+
+## RQ3: How do mothers reach care, and how far do mothers travel? {#sec-results-rq3}
+
+### Levels of care {#sec-rq3-levels}
+
+**Most mothers appear at one level of care only: `r N$cov_both$text` of the mothers of the regular sample have contacts at both levels, `r N$cov_fkrtl$text` at hospital only and `r N$cov_fktp$text` at primary care only.** The share recorded at just one level is `r N$cov_one$text` (@fig-coverage, @tbl-coverage). Mothers recorded only at primary care have no hospital claim, while mothers recorded only at hospital have no primary-care claim. Part of antenatal care leaves no claim because primary care is paid by capitation.
+
+```{r}
+#| label: fig-coverage
+#| fig-cap: "**Most mothers appear at one level of care only.** Unique mothers (sample) of the regular sample by the level of care of the claims: primary care only, hospital only, or both. Companion: @tbl-coverage. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 11.0
+#| fig-height: 4.2
+FIG[["coverage"]]
+```
+
+**Contacts at primary care rose `r N$fktp_fold$text`-fold from 2015 to 2024, faster than hospital outpatient visits (`r N$out_fold$text`-fold) and inpatient visits (`r N$inp_fold$text`-fold).** Primary-care contacts rose from `r N$fktp15$text` to `r N$fktp24$text` (@fig-fktp-year, @fig-util-year).
+
+```{r}
+#| label: fig-fktp-year
+#| fig-cap: "**Maternal contacts at primary care rose steeply from 2015 to 2024.** Weighted maternal contacts at primary care in each year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 12
+#| fig-height: 5
+FIG[["fktp-year"]]
+```
+
+```{r}
+#| label: fig-util-year
+#| fig-cap: "**Visits to primary care grew faster than visits to hospital outpatient and inpatient services.** Weighted maternal visits by level of care in each year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 5.5
+FIG[["util-year"]]
+```
+
+### Referral {#sec-rq3-referral}
+
+**A hospital is the referring facility for `r N$ref_hosp$text` of the inpatient claims with a recorded type of referrer, a Puskesmas for `r N$ref_pusk$text` and a primary clinic for `r N$ref_klinik$text`.** @tbl-referrer counts `r N$ref_tot$text` inpatient claims of mothers in the cohort, regardless of the cause of admission (@fig-referrer).
+
+```{r}
+#| label: fig-referrer
+#| fig-cap: "**Hospitals are the referring facility for most inpatient claims of the mothers of the cohort.** Type of the referring facility (FKL28) of inpatient claims of the mothers of the cohort, in the sample, for the eight most frequent types. Companion: @tbl-referrer. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 4.8
+FIG[["referrer"]]
+```
+
+**The recorded referral from primary care begins in 2018. A referral from primary care is recorded for `r N$ref_inp_fktp$text` of the `r N$ref_inp_n$text` maternal inpatient admissions of the cohort.** A referral number from primary care appears on `r N$refyr15$text` of the cohort's hospital claims in 2015 and 2016, `r N$refyr18$text` in 2018 and `r N$refyr24$text` in 2024 (@tbl-referral-year). The two measures of referral from primary care use different definitions, and the claims cannot show which measure is closer to the true share (@sec-discussion-limits).
+
+```{r}
+#| label: tbl-referral-year
+#| tbl-cap: "Share of hospital claims of the maternal cohort with a recorded primary-care referral number, by year"
+t_referral_year()
+```
+
+*Note.* The referral number from primary care appears in hospital claim field FKP02. *Source:* BPJS Kesehatan Sample Data, maternal cohort, 2015-2024.
+
+**Referral stays inside the district for `r N$refgeo_same$text` of the inpatient claims with a recorded referring facility, and crosses a provincial border for `r N$refgeo_prov$text`.** The referring facility is in another district of the same province for `r N$refgeo_kab$text` (@fig-referral-geo, @tbl-referral-geo).
+
+```{r}
+#| label: fig-referral-geo
+#| fig-cap: "**Referral stays inside the district for nearly all inpatient claims with a recorded referring facility.** District of the referring facility compared with the district of the hospital, for inpatient claims of the mothers of the cohort. Companion: @tbl-referral-geo. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 11
+#| fig-height: 4.2
+FIG[["referral-geo"]]
+```
+
+### Travel {#sec-rq3-travel}
+
+**In the regular sample, `r N$res_same$text` of the hospital episodes for maternal care are served in the district of residence, `r N$res_cross_kab$text` in another district of the province and `r N$res_cross_prov$text` in another province.** The analysis compares the district of the serving hospital with the member's district of residence (@fig-resfac).
+
+```{r}
+#| label: fig-resfac
+#| fig-cap: "**Two in three hospital episodes for maternal care are served in the district of residence.** Share of hospital episodes (regular sample) by the district of the serving hospital compared with the district of residence of the member. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 11.0
+#| fig-height: 3.7
+FIG[["resfac"]]
+```
+
+**Mothers of Maluku and Papua are served in another province in `r N$out_mp$text` of the hospital episodes, `r N$out_ratio$text` times the `r N$out_java$text` of Java.** The cross-province share is `r N$out_sum$text` in Sumatera, `r N$out_sul$text` in Sulawesi, `r N$out_kal$text` in Kalimantan and `r N$out_bnt$text` in Bali and Nusa Tenggara (@fig-outprov, @tbl-outprov). The pattern is compatible with gaps in obstetric capacity in the east. The claims cannot separate capacity from choice.
+
+```{r}
+#| label: fig-outprov
+#| fig-cap: "**Mothers of Maluku and Papua leave the province for hospital care more often than mothers of any other island.** Share of hospital episodes served in a province other than the province of residence, by island of residence (regular sample). Companion: @tbl-outprov. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 4.4
+FIG[["outprov"]]
+```
+
+**The registered facility lies in the district of residence for `r N$mf_kab$text` of the member records and in the province of residence for `r N$mf_prov$text`.** The share is lowest in Papua (`r N$mf_papua$text`) and DKI Jakarta (`r N$mf_dki$text`) (@fig-member-faskes). The cohort has `r N$mf_tot$text` member records.
+
+```{r}
+#| label: fig-member-faskes
+#| fig-cap: "**The registered facility lies in the district of residence for most members, and the share is lowest in Papua and DKI Jakarta.** Share of member records whose registered facility lies in the district of residence, for the 20 provinces with the lowest share. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12
+#| fig-height: 6
+FIG[["member-faskes"]]
+```
+
+## RQ4: Why do mothers come to hospital, and where? {#sec-results-rq4}
+
+### Diagnostic groups {#sec-rq4-groups}
+
+**Other pregnancy complications and delivery with routine antenatal care account for two thirds of the mothers of the cohort, and obstructed labour for `r N$st_obstr$text`.** Each mother counts once, in the most severe recorded group (@fig-strata, @tbl-strata). Other pregnancy complications are `r N$st_other$text` of the weighted mothers, delivery and antenatal care `r N$st_deliv$text` and obstructed labour or intrapartum complications `r N$st_obstr$text`. Eclampsia and severe pre-eclampsia (`r N$st_eclamp$text`) and obstetric haemorrhage (`r N$st_haem$text`) together account for `r N$st_eh$text`.
+
+```{r}
+#| label: fig-strata
+#| fig-cap: "**Other pregnancy complications and delivery account for two thirds of the cohort.** Weighted unique mothers by primary diagnostic group, each mother in the most severe group recorded, with the share of the cohort. Companion: @tbl-strata. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 5.0
+FIG[["strata"]]
+```
+
+**Complications of pregnancy and childbirth make up `r N$typ_comp$text` of the weighted hospital visits for maternal care, and antenatal supervision `r N$typ_anc$text`.** Delivery is `r N$typ_deliv$text` of the visits and the puerperium `r N$typ_puer$text` (@fig-typology).
+
+```{r}
+#| label: fig-typology
+#| fig-cap: "**Complications and antenatal supervision account for most hospital visits for maternal care.** Weighted hospital visits (FKRTL) of the cohort by type of episode. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 4.6
+FIG[["typology"]]
+```
+
+### Hospitals {#sec-rq4-setting}
+
+**General hospitals provide `r N$set_gen$text` of the weighted maternal visits, and private facilities provide `r N$own_priv$text`.** Specialty hospitals provide `r N$set_spec$text`, and public facilities `r N$own_pub$text` (@fig-setting, @tbl-setting).
+
+```{r}
+#| label: fig-setting
+#| fig-cap: "**General hospitals and private facilities provide most hospital visits for maternal care.** Weighted hospital visits of the cohort by care setting (left) and by ownership of the facility (right). Companion: @tbl-setting. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 4.6
+FIG[["setting"]]
+```
+
+### Length of stay {#sec-rq4-los}
+
+**The mean stay runs from `r N$los_lo$text` days for abortive and ectopic pregnancy to `r N$los_hi$text` days for sepsis and puerperal complications.** Stays average `r N$los_ecl$text` days for eclampsia and severe pre-eclampsia and `r N$los_deliv$text` for delivery with routine antenatal care (@fig-los, @tbl-los). The median stay is one to three days in every group.
+
+```{r}
+#| label: fig-los
+#| fig-cap: "**Sepsis and puerperal complications and eclampsia have the longest stays.** Mean length of stay in days of inpatient episodes of the cohort by primary diagnostic group. Companion: @tbl-los. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 5.0
+FIG[["los"]]
+```
+
+## RQ5: How do mothers give birth, and how much antenatal and postnatal care do claims record? {#sec-results-rq5}
+
+### Mode of delivery {#sec-rq5-mode}
+
+**Caesarean delivery accounts for `r N$cs_coh$text` of the weighted deliveries of the cohort, and for `r N$cs_coh_s$text` of the deliveries in the sample.** Of weighted deliveries, `r N$dm_cs_w$text` are by caesarean and `r N$dm_vag_w$text` by vaginal birth (@fig-delivery-mode). The bases differ because cohort weights favour some strata. Each exhibit states the basis.
+
+```{r}
+#| label: fig-delivery-mode
+#| fig-cap: "**Two in three weighted deliveries of the cohort are caesarean.** Weighted delivery claims of the cohort by mode of delivery, with the share of all deliveries. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 11.0
+#| fig-height: 4.2
+FIG[["delivery-mode"]]
+```
+
+**The caesarean ratio is higher in the non-PBI segments (`r N$cs_nonpbi$text`) than in the subsidised segments (`r N$cs_pbi$text`) and higher in ward class I (`r N$cs_k1$text`) than in classes II and III (`r N$cs_k2$text` each).** The comparison uses the weighted ratio for deliveries in the cohort (@fig-cs-segment). The caesarean ratio by hospital class is lowest in class B hospitals (`r N$csc_b$text`) and highest in specialty and other hospitals (`r N$csc_sp$text`) (@tbl-cs-class).
+
+```{r}
+#| label: fig-cs-segment
+#| fig-cap: "**The caesarean ratio is higher for non-PBI members and in ward class I.** Weighted caesarean ratio of the deliveries of the cohort by membership segment (left) and ward class (right). Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 4.6
+FIG[["cs-segment"]]
+```
+
+```{r}
+#| label: tbl-cs-class
+#| tbl-cap: "Caesarean ratio by class of hospital, unit is delivery claims (cohort)"
+TAB[["cs-class"]]
+```
+
+*Note.* The caesarean ratio is unweighted and uses the delivery claims of the sample. *Source:* BPJS Kesehatan Sample Data, maternal cohort, 2015-2024.
+
+**The caesarean ratio runs from `r N$csp_lo$text` in Papua Barat to `r N$csp_hi$text` in Sumatera Utara, and `r N$csp_n70$text` of the `r N$csp_n$text` provinces are above 70%.** The highest caesarean ratios are in Sumatera Utara, Banten and Jambi, and the lowest in Papua Barat, Kalimantan Utara and Papua (@fig-cs-prov). The claims cannot separate clinical need from practice and the availability of surgical capacity.
+
+```{r}
+#| label: fig-cs-prov
+#| fig-cap: "**The caesarean ratio varies widely between provinces.** Weighted caesarean ratio of the deliveries of the cohort by province, for provinces with at least 100 caesarean deliveries. The dashed line marks 15%. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12
+#| fig-height: 7
+FIG[["cs-prov"]]
+```
+
+**Mothers with a previous caesarean (`r N$rob_r5_share$text` of the delivering mothers) and mothers with breech or abnormal presentation (`r N$rob_r679_share$text`) deliver by caesarean in `r N$rob_r5_cs$text` and `r N$rob_r679_cs$text` of the cases.** The merged group of term single cephalic pregnancies without a scar includes `r N$rob_r14_share$text` of the delivering mothers, with a caesarean ratio of `r N$rob_r14_cs$text` (@fig-robson, @tbl-robson). The classification is a proxy based on diagnosis codes. The merged group is too large and too varied to show where the caesarean ratio can be reduced.
+
+```{r}
+#| label: fig-robson
+#| fig-cap: "**Previous caesarean and abnormal presentation almost always end in caesarean, and the merged group of term cephalic pregnancies still has a ratio above 50%.** Share of delivering mothers in each group of the generalised Robson proxy (bars) and caesarean ratio within the group (points). Companion: @tbl-robson. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+FIG[["robson"]]
+```
+
+### Antenatal care {#sec-rq5-anc}
+
+**Claims record `r N$anc_mean$text` antenatal contacts for each delivery episode, and `r N$anc_k4$text` of the episodes carry four or more contacts.** No antenatal contact is recorded for `r N$anc_zero$text` of the `r N$anc_n$text` episodes, one to three contacts for `r N$anc_1_3$text`, four to five for `r N$anc_4_5$text`, six to seven for `r N$anc_6_7$text` and eight or more for `r N$anc_8p$text` (@fig-anc-dist). The share of episodes with six or more contacts (K6) is `r N$anc_k6$text`, and the share with a first contact in the first trimester is `r N$anc_early$text`.
+
+```{r}
+#| label: fig-anc-dist
+#| fig-cap: "**Claims record no antenatal contact for most delivery episodes.** Share of delivery episodes of the cohort by the number of antenatal contact days in the 300 days before delivery (claims proxy). Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 11
+#| fig-height: 4.6
+FIG[["anc-dist"]]
+```
+
+**The mean number of contacts in each trimester is far below the recommendation of the World Health Organization.** The claims record `r N$anc_t1$text`, `r N$anc_t2$text` and `r N$anc_t3$text` contacts in the first, second and third trimesters, against the recommended 1, 2 and 5 (@fig-anc-trim) [@jiwani2020]. Primary care and midwives provide antenatal care without a hospital claim, so the shortfall partly reflects incomplete recording.
+
+```{r}
+#| label: fig-anc-trim
+#| fig-cap: "**Recorded antenatal contacts fall far short of the recommended eight in every trimester.** Mean antenatal contact days per delivery episode in each trimester (claims proxy) against the recommended number of contacts. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 11
+#| fig-height: 4.6
+FIG[["anc-trim"]]
+```
+
+**Mothers in the non-PBI segments have more recorded antenatal contacts than mothers in the subsidised segments.** Mean contacts are `r N$ancs_np_mean$text` against `r N$ancs_pbi_mean$text`, K4 shares are `r N$ancs_np_k4$text` against `r N$ancs_pbi_k4$text`, and shares with a first contact in the first trimester are `r N$ancs_np_early$text` against `r N$ancs_pbi_early$text` (@tbl-anc-seg).
+
+```{r}
+#| label: tbl-anc-seg
+#| tbl-cap: "Antenatal contacts by membership segment, unit is delivery episodes (cohort)"
+TAB[["anc-seg"]]
+```
+
+*Note.* The contacts are a claims proxy and a lower bound. *Source:* BPJS Kesehatan Sample Data, maternal cohort, 2015-2024.
+
+**Survey values are higher than the claims, and part of the difference is care that leaves no claim.** @tbl-triangulation compares the claims proxy with survey values for four or more contacts, six or more contacts, birth in a facility and anaemia in pregnancy. The claims proxies are `r N$anc_k4$text` and `r N$anc_k6$text` for four and six contacts, and claims record a code for anaemia in pregnancy for `r N$morb_anaemia$text` of the mothers.
+
+```{r}
+#| label: tbl-triangulation
+#| tbl-cap: "Survey values against the claims of JKN"
+TAB[["triangulation"]]
+```
+
+### Postnatal care {#sec-rq5-pnc}
+
+**Claims record a postnatal contact within 42 days for `r N$pnc_any$text` of the delivery episodes, and `r N$pnc_7d$text` of the episodes have a contact in the first week.** A contact appears for `r N$pnc_wk24$text` of episodes in weeks two to four and `r N$pnc_wk56$text` in weeks five and six (@fig-pnc).
+
+```{r}
+#| label: fig-pnc
+#| fig-cap: "**Claims record a postnatal contact for few delivery episodes, mostly in the first week.** Share of delivery episodes of the cohort with a postnatal contact within 42 days of discharge, by window (claims proxy). Companion: @tbl-pnc. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 11
+#| fig-height: 4.4
+FIG[["pnc"]]
+```
+
+## RQ6: Which complications and diseases do mothers carry, and how many die in hospital? {#sec-results-rq6}
+
+### Obstetric conditions {#sec-rq6-morbidity}
+
+**Obstructed labour (`r N$morb_obstr$text`) and premature rupture of membranes (`r N$morb_prom$text`) are the obstetric conditions recorded most often.** Hypertension in pregnancy is recorded for `r N$morb_htn$text` of the mothers, severe pre-eclampsia or eclampsia for `r N$morb_spe$text`, abortion for `r N$morb_abort$text` and postpartum haemorrhage for `r N$morb_pph$text` (@fig-morbidity, @tbl-morbidity). The shares among sampled mothers in the cohort overlap because a mother can have several conditions. The scan is a lower bound, and the code O66 for other obstructed labour is over-coded.
+
+```{r}
+#| label: fig-morbidity
+#| fig-cap: "**Obstructed labour and premature rupture of membranes are the obstetric conditions recorded most often.** Mothers (sample) with each of the 15 obstetric conditions scanned on any hospital claim, with the share of the sampled mothers. Companion: @tbl-morbidity. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 6.0
+FIG[["morbidity"]]
+```
+
+### Other diseases and the number of conditions {#sec-rq6-comorbidity}
+
+**A genitourinary disorder is the non-obstetric condition recorded most often (`r N$cm_gu$text` of the mothers), and `r N$mm_any$text` of the mothers carry one or more of the seven conditions scanned.** Chronic hypertension is recorded for `r N$cm_ht$text`, tuberculosis for `r N$cm_tb$text`, a mental disorder for `r N$cm_mh$text` and diabetes for `r N$cm_dm$text` (@fig-comorbid, @tbl-comorbid).
+
+```{r}
+#| label: fig-comorbid
+#| fig-cap: "**A genitourinary disorder is the non-obstetric condition recorded most often.** Mothers (sample) with each of seven non-obstetric conditions scanned on any hospital claim, with the share of the sampled mothers. Companion: @tbl-comorbid. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 5.0
+FIG[["comorbid"]]
+```
+
+**Most mothers carry no recorded non-obstetric condition: `r N$mm0$text` carry none, `r N$mm1$text` one, `r N$mm2$text` two and `r N$mm3$text` three or more.** The distribution comes from recounting hospital rows, and every cell matches an earlier calculation of the same data (@fig-multimorbidity, @tbl-multimorbidity). Chronic hypertension and a genitourinary disorder are the most frequently recorded pair (`r N$pair_ht_gu$text` of the mothers). Next are chronic hypertension with diabetes, diabetes with a genitourinary disorder, and a genitourinary disorder with tuberculosis, each with `r N$pair_03$text` (@fig-cooccur, @tbl-pairs).
+
+```{r}
+#| label: fig-multimorbidity
+#| fig-cap: "**Most mothers carry no recorded non-obstetric condition.** Weighted share of mothers of the cohort by the number of non-obstetric conditions recorded (0, 1, 2, 3 or more). Companion: @tbl-multimorbidity. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 11.0
+#| fig-height: 4.2
+FIG[["multimorbidity"]]
+```
+
+```{r}
+#| label: fig-cooccur
+#| fig-cap: "**Pairs of non-obstetric conditions are recorded for fewer than one mother in 100.** Weighted share of mothers of the cohort with both conditions of the pair; the diagonal shows the share with the single condition. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 11.0
+#| fig-height: 6.0
+FIG[["cooccur"]]
+```
+
+```{r}
+#| label: tbl-pairs
+#| tbl-cap: "The 10 most frequent pairs of non-obstetric conditions, unit is unique mothers (cohort)"
+TAB[["pairs"]]
+```
+
+*Note.* Each pair appears twice, once as A and B and once as B and A. *Source:* BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15.
+
+### Deaths in hospital {#sec-rq6-deaths}
+
+**The claims record `r N$death_n$text` deaths in hospital on maternal claims, a proxy of `r N$death_ratio$text` per 100,000 JKN deliveries, and the proxy is an undercount.** The near-miss proxy is `r N$nm_rate$text` per 1,000 JKN deliveries (`r N$nm_n$text` of `r N$nm_del$text` deliveries) (@tbl-mortality). Claims omit deaths at home, in transit and outside JKN. The numerator counts deaths on any maternal claim, while the denominator counts delivery claims. The proxy therefore shows a severity pattern and cannot serve as a maternal mortality ratio.
+
+```{r}
+#| label: tbl-mortality
+#| tbl-cap: "Maternal deaths and near misses in hospital (claims proxy), unit is deaths and deliveries (cohort)"
+TAB[["mortality"]]
+```
+
+*Note.* The values are for the sampled cohort. *Source:* BPJS Kesehatan Sample Data, maternal cohort, 2015-2024.
+
+```{r}
+#| label: fig-deaths
+#| fig-cap: "**Recorded deaths in hospital by year follow the seeding of the cohort and are not a trend.** Deaths in hospital on maternal claims (FKL14 equal to 3) in the sample by year of the claim; 2016 to 2018 are shown together because 2016 records fewer than 10 deaths. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12
+#| fig-height: 4.4
+FIG[["deaths"]]
+```
+
+## RQ7: What does the scheme spend on maternal hospital care? {#sec-results-rq7}
+
+### Spending over the years {#sec-rq7-trend}
+
+**Spending on maternal hospital care in the regular sample rose from IDR `r N$cost15$text` billion in 2015 to IDR `r N$cost24$text` billion in 2024, `r N$cost_fold$text` times as much.** The values project spending to the scheme at nominal prices. The raw amount in the sample rose from IDR `r N$cost15s$text` billion to IDR `r N$cost24s$text` billion (@fig-cost-year). Spending rose by `r N$cost_jump23$text` from 2022 to 2023, in the year of the INA-CBG tariff recalibration [@putri2026]. The claims cannot separate the change in tariffs from the change in volume.
+
+```{r}
+#| label: fig-cost-year
+#| fig-cap: "**Spending on maternal hospital care rose from 2015 to 2024 with a dip in 2020.** Hospital spending (verified amount, FKL48) in the regular sample in each year, as the raw amount of the sample (about one per cent) and as the projection to the scheme. The values of 2015 to 2023 are read from an earlier calculation of the same data, not recomputed for this report. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 5.0
+FIG[["cost-year"]]
+```
+
+### Spending by mode of delivery and diagnostic group {#sec-rq7-mode}
+
+**Caesarean delivery takes `r N$cs_cost_share$text` of the spending on delivery claims of the cohort, at a mean claim of Rp`r N$cost_cs_mean$text` against Rp`r N$cost_vag_mean$text` for vaginal delivery.** The mean claim for a caesarean delivery is `r N$cost_ratio$text` times the mean claim for a vaginal delivery (@tbl-cost-mode, @fig-cost-mode).
+
+```{r}
+#| label: fig-cost-mode
+#| fig-cap: "**A caesarean delivery costs more than two and a half times a vaginal delivery.** Mean verified amount (FKL48) in rupiah of the delivery claims of the cohort by mode of delivery. Companion: @tbl-cost-mode. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 11.0
+#| fig-height: 4.2
+FIG[["cost-mode"]]
+```
+
+**Delivery with routine antenatal care and other pregnancy complications absorb `r N$cg_top2$text` of the spending by diagnostic group.** Spending by group is `r N$cg_deliv$text` for delivery and antenatal care and `r N$cg_other$text` for other pregnancy complications, against `r N$cg_obstr$text` for obstructed labour (@fig-cost-group).
+
+```{r}
+#| label: fig-cost-group
+#| fig-cap: "**Delivery and other pregnancy complications absorb most of the spending.** Weighted spending (verified amount, FKL48) in billions of rupiah of the claims of the cohort by primary diagnostic group of the mother. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 5.0
+FIG[["cost-group"]]
+```
+
+### Concentration of spending {#sec-rq7-concentration}
+
+**The costliest 10% of mothers absorb `r N$par10$text` of the spending, and the costliest 1% absorb `r N$par1$text`.** The costliest 5% absorb `r N$par5$text` and the costliest 20% absorb `r N$par20$text` (@fig-pareto). Among the 15 INA-CBG groups with the most claims, the caesarean group O-6-10-I has `r N$cbg_cs_claims$text` claims and a mean claim of Rp`r N$cbg_cs_mean$text`, versus Rp`r N$cbg_top_mean$text` for Z-3-25-0, the group with the most claims (@tbl-cbg).
+
+```{r}
+#| label: fig-pareto
+#| fig-cap: "**The costliest 10% of mothers absorb about a quarter of the spending.** Share of the total spending of the cohort (verified amount) absorbed by the costliest 1%, 5%, 10% and 20% of mothers. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 11
+#| fig-height: 4.4
+FIG[["pareto"]]
+```
+
+```{r}
+#| label: tbl-cbg
+#| tbl-cap: "The 15 INA-CBG groups with the most claims, unit is claims (cohort)"
+TAB[["cbg"]]
+```
+
+*Note.* Total spending is weighted, while the mean claim is unweighted. *Source:* BPJS Kesehatan Sample Data, maternal cohort, 2015-2024.
+
+## RQ8: Is the care that mothers receive equal? {#sec-results-rq8}
+
+### Provinces {#sec-rq8-provinces}
+
+**The served rate per 1,000 women of reproductive age is `r N$sr_aceh$text` in Aceh, the highest rate among provinces of ordinary size, and `r N$sr_papua$text` in Papua, the lowest.** Three of the four provinces with the lowest rates are in Maluku and Papua: Papua, Maluku (`r N$sr_maluku$text`) and Maluku Utara (`r N$sr_malut$text`), and the fourth is Kalimantan Tengah (`r N$sr_kalteng$text`) (@fig-served-prov, @fig-deserts, @tbl-deserts). Aceh's rate is `r N$papua_aceh$text` times Papua's rate. The rate of Papua Pegunungan (`r N$rate_papeg$text`) rests on `r N$wra_papeg$text` weighted women and is not a rate (@sec-methods-units).
+
+```{r}
+#| label: fig-served-prov
+#| fig-cap: "**The served rate per 1,000 women of reproductive age varies widely between provinces.** Cumulative mothers served over 2015 to 2024 per 1,000 women of reproductive age, coloured by island. The top bar, Papua Pegunungan, rests on a denominator of about one thousand women. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 12
+#| fig-height: 7
+FIG[["served-prov"]]
+```
+
+```{r}
+#| label: fig-deserts
+#| fig-cap: "**Papua, Maluku and Maluku Utara have the lowest served rates.** The 12 provinces with the lowest served rate per 1,000 women of reproductive age, with the ratio to the rate of the province with the highest rate in brackets. Companion: @tbl-deserts. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 5.4
+FIG[["deserts"]]
+```
+
+**The ratio printed in the figure takes Papua Pegunungan as the best-served province, so the ratio of `r N$ratio_pp$text` for Papua is an artefact of the denominator.** Compared with Aceh's rate, Papua's rate is lower by a factor of `r N$papua_aceh$text`.
+
+### Segments and islands {#sec-rq8-segments}
+
+**The served rate of the self-paying informal segment (PBPU) is `r N$seg_pbpu$text` per 1,000 women, against `r N$seg_ppu$text` for the wage-earner segment (PPU) and `r N$seg_apbd$text` for the regionally subsidised segment (PBI APBD).** The served rate is `r N$seg_apbn$text` for PBI APBN and `r N$seg_nw$text` for non-workers (@fig-segment-rate). The PBPU rate is `r N$seg_ratio$text` times the PBI APBD rate.
+
+```{r}
+#| label: fig-segment-rate
+#| fig-cap: "**The served rate is highest in the self-paying segment, and mothers of the non-PBI segments more often deliver by caesarean.** Cumulative mothers served per 1,000 women of reproductive age by membership segment (left, regular sample), and the share of mothers ever delivered by caesarean by PBI status (right, cohort). Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 4.6
+FIG[["segment-rate"]]
+```
+
+**The share of mothers ever delivered by caesarean is `r N$eq_cs_np$text` in the non-PBI segments and `r N$eq_cs_pbi$text` in the PBI segments, and runs from `r N$isl_cs_lo$text` in Maluku and Papua to `r N$isl_cs_hi$text` in Sumatera.** Mothers in the non-PBI segments also have more visits (`r N$eq_vis_np$text` against `r N$eq_vis_pbi$text` on average) and a higher median cost per mother (Rp`r N$eq_med_np$text` against Rp`r N$eq_med_pbi$text`) (@fig-island-cs, @tbl-island).
+
+```{r}
+#| label: fig-island-cs
+#| fig-cap: "**The share of mothers ever delivered by caesarean is highest in Sumatera and lowest in Maluku and Papua.** Share of mothers of the cohort with at least one caesarean delivery by island of residence. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12
+#| fig-height: 4.6
+FIG[["island-cs"]]
+```
+
+**Over-representation is largest for the self-paying segment (index `r N$ri_pbpu$text`) and the wage-earner segment (`r N$ri_ppu$text`), and under-representation is largest for non-workers (`r N$ri_nw$text`) and for Maluku and Papua (`r N$ri_mp$text`).** The representation index for the two subsidised segments is `r N$ri_apbn$text` and `r N$ri_apbd$text` (@tbl-repr).
+
+```{r}
+#| label: tbl-repr
+#| tbl-cap: "Representation index of served mothers against women of reproductive age, by segment and island"
+TAB[["repr"]]
+```
+
+*Note.* The representation index divides a group's share among served mothers by the group's share among women of reproductive age. Values above 1 mean over-representation. *Source:* BPJS Kesehatan Sample Data, 2015-2024; weighted by PSTV15.
+
+### Formal measures of inequality {#sec-rq8-formal}
+
+**Among mothers already served, inequality between segments is small on the measures below.** The concentration index is `r N$ci_vis$text` for visits, `r N$ci_inp$text` for ever being admitted and `r N$ci_cs$text` for ever delivering by caesarean, with a positive value indicating concentration in the higher-ranked segments (@fig-ci, @tbl-ci). The share ever admitted differs little between segments, from `r N$ses_inp_lo$text` to `r N$ses_inp_hi$text`, and Cramer's V is `r N$ses_inp_v$text` (@fig-ses-inp). The share ever delivered by caesarean differs more, from `r N$ses_cs_lo$text` in PBI APBN to `r N$ses_cs_hi$text` in PBPU, with a Cramer's V of `r N$ses_cs_v$text` (@tbl-ses-cs).
+
+```{r}
+#| label: fig-ci
+#| fig-cap: "**The concentration indices of visits, admission and caesarean delivery are close to zero.** Concentration index of the three measures, ranked by membership segment. A positive index means concentration in the higher-ranked segments. Companion: @tbl-ci. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 4.4
+FIG[["ci"]]
+```
+
+```{r}
+#| label: fig-ses-inp
+#| fig-cap: "**The share of mothers ever admitted varies little between membership segments.** Weighted share of mothers of the cohort with at least one inpatient claim for maternal care, by membership segment. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 4.2
+FIG[["ses-inp"]]
+```
+
+```{r}
+#| label: tbl-ses-cs
+#| tbl-cap: "The share of mothers ever delivered by caesarean by membership segment, with a chi-square test, unit is unique mothers (cohort)"
+TAB[["ses-cs"]]
+```
+
+*Note.* The chi-square statistic is `r N$ses_cs_chi$text` with `r N$ses_cs_df$text` degrees of freedom and a Cramer's V of `r N$ses_cs_v$text`. *Source:* BPJS Kesehatan Sample Data, maternal cohort, 2015-2024.
+
+**The age composition of the segments is nearly the same. The age-standardised ratios run from `r N$std_lo$text` to `r N$std_hi$text`.** The ratio compares each segment's age composition with the cohort's, standardised to the age structure of the 2020 population (@fig-age-std).
+
+```{r}
+#| label: fig-age-std
+#| fig-cap: "**After standardisation, the age composition of the segments hardly differs.** Age-standardised ratio of each membership segment against the cohort (cohort = 1). Values from an earlier calculation of the same data, not recomputed for this report. Companion: @tbl-age-std. Source: BPJS Kesehatan Sample Data, maternal cohort, 2015-2024; weighted by PSTV15."
+#| fig-width: 12.0
+#| fig-height: 4.4
+FIG[["age-std"]]
+```

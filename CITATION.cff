@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Maternal Care in Indonesia’s National Health Insurance (JKN), 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/41/"
+repository-code: "https://github.com/arc-idn/wp-041-maternal"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Maternal Neonatal and Child Health"
+abstract: "Say and colleagues attributed 27.1% of maternal deaths worldwide between 2003 and 2009 to haemorrhage, 14.0% to hypertensive disorders and 10.7% to sepsis (Say et al., 2014). The national health insurance scheme, Jaminan Kesehatan Nasional (JKN), covers most Indonesian women. Little is known from JKN claims about how many mothers the scheme serves over time, how mothers reach care and give birth, which complications and costs the claims record, or whether care is equal between regions and membership segments. The analysis described maternal care in JKN claims from 2015 to 2024. Eight questions covered the size and trend of the served population, the profile and geography of mothers, the pathway of care, reasons for hospital care, delivery alongside antenatal and postnatal care, complications and deaths, spending and inequality."
+keywords:
+  - "JKN Services"
+  - "caesarean"
+  - "ANC"
+  - "maternal death"
+  - "equity"
+preferred-citation:
+  type: report
+  title: "Maternal Care in Indonesia’s National Health Insurance (JKN), 2015-2024"
+  authors:
+    - name: "ARC Research Center, Maternal Neonatal and Child Health"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "41"
+  volume: 1
+  issue: "3"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/41/"
+  license: CC-BY-4.0

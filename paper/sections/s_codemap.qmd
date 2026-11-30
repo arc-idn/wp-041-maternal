@@ -1,0 +1,23 @@
+## A.4 Code map {#sec-appendix-codemap .unnumbered}
+
+`r run_info()`
+
+The paper runs from the aggregate bundle of the engine and from the raw hospital rows of the mothers, and needs no database and no password. @tbl-code-map lists every script, what each script reads and what each script writes. The database step that wrote the rows and the engine that wrote the bundle are kept for the record and are shown folded below the table.
+
+```{r}
+#| label: tbl-code-map
+#| tbl-cap: "Code map of the analysis folder"
+t_code_map()
+```
+
+*Note.* All paths are relative to the analysis folder. The render takes about two minutes. *Source:* this study.
+
+```{r}
+#| label: code-listing
+#| echo: false
+#| results: asis
+# Print every script of the analysis as a folded code block, so readers see the code that made the numbers. Reads the scripts of R/.
+for (.f in c("R/00_extract.R", "R/01_bundle.R", "R/02_rebuilt_objects.R", "R/arc_equity.R", "R/g_scan.R", "R/03_recount_g2_g3.R", "R/sql_engine/engine_maternal_jkn.R")) {
+  cat("<details><summary>", .f, "</summary>\n\n```r\n", paste(readLines(.f, warn = FALSE), collapse = "\n"), "\n```\n\n</details>\n\n", sep = "")
+}
+```

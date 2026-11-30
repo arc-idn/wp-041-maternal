@@ -1,0 +1,33 @@
+# Methods {#sec-methods}
+
+## Units, weights and denominators {#sec-methods-units}
+
+**The unit of analysis is the mother, counted once per year or once over the ten years. Counts are weighted unless stated otherwise.** Annual counts of mothers served include each mother once per year. Counts by province, island, membership segment and age group include each mother once across the ten years. A claim, visit or episode represents one service event for measures of volume and spending. A delivery episode is one birth and the unit for antenatal and postnatal contacts, mode of delivery and length of stay. Each table and figure states the unit.
+
+**Trends and rates come from the regular sample, and the maternal cohort provides detail.** Because the regular sample is a household sample, the regular sample supports annual counts and rates. The maternal cohort is seeded on a frame year, so the weighted cohort total (`r N$w_cohort$text` mothers) describes the composition of mothers. The weighted total gives no estimate of national volume. The regular sample projects `r N$w24$text` mothers served in 2024. A weighted figure from fewer than about thirty sampled mothers is read as an order of magnitude.
+
+**Rates per 1,000 women of reproductive age divide the mothers served by one fixed denominator.** The denominator counts weighted women aged 15 to 49 years in the regular sample (`r N$wra_total$text` women, with a province count and a segment count). For a province or segment, the rate is cumulative because the numerator counts each mother once over the ten years. The annual rate divides the mothers served in the year by the same denominator, so annual rates and counts follow the same trend. Annual coverage and prevalence fall outside the scope of the rate. A few provinces have small counts of weighted women. The rate for Papua Pegunungan (`r N$rate_papeg$text` per 1,000 women on a denominator of `r N$wra_papeg$text` weighted women) is an artefact of the denominator. The paper compares provinces with Aceh, the best-served province of ordinary size.
+
+## Measures {#sec-methods-measures}
+
+**The research questions guide the measures.** Weighted mothers served in a year, deliveries and the caesarean ratio describe scale and trends. The level of care (primary care, hospital or both) and care setting describe the pathway. Referral measures include the type of referrer (FKL28) and compare the district of the referring facility (FKL25 and FKL26) with the district of the serving hospital (FKL05 and FKL06). The analysis describes travel by comparing the member's district of residence (PSTV09 and PSTV10) with the district of the serving hospital. Length of stay counts days between admission and discharge on an inpatient claim. The generalised Robson proxy assigns each delivering mother to a group using diagnosis codes on the mother's hospital claims. Groups include multiple pregnancy (O30 and O84), breech or abnormal presentation (O32), preterm labour (O60), and a previous caesarean (O34.2). All other mothers form merged groups 1 to 4. A missing diagnosis field counts as no diagnosis.
+
+## Spending on the verified amount {#sec-methods-cost}
+
+**Every rupiah figure uses the verified amount (FKL48) and excludes the hospital's claimed amount (FKL47).** The regular sample provides two measures of annual spending, the raw sample amount and the projection to the scheme using the claim weight. The projected amount is an order of magnitude on the scale of the sample. Comparisons of spending by mode of delivery, diagnostic group and concentration use the maternal cohort. The paper compares nominal amounts across years without adjusting for prices.
+
+## Measures of inequality {#sec-methods-equity}
+
+**Inequality comparisons cover membership segments, provinces and islands. Claims record no household wealth.** Membership segment is the only proxy for socioeconomic position. Membership segments are salaried (PPU), self-paying informal (PBPU), non-workers, and segments subsidised by national (PBI APBN) and regional budgets (PBI APBD). A membership segment's served rate is weighted mothers served per 1,000 weighted women of reproductive age in the segment. The representation index divides a group's share among served mothers by the group's share among women of reproductive age. Values above one indicate over-representation. The concentration index ranks mothers by segment, from PBI APBN through PBI APBD, PBPU and PPU to non-workers, and a positive index means concentration in the higher-ranked segments [@wagstaff1991]. A chi-square test assesses gradients in shares of mothers ever admitted and of mothers ever delivered by caesarean, while Cramer's V reports effect size. The age-standardised ratio compares each segment's age composition with the cohort's age composition.
+
+## Inference and assumptions {#sec-methods-inference}
+
+**The descriptive analysis reports claims estimates without intervals.** The variables specified for the analysis omit the primary sampling unit and stratum, so the analysis cannot compute a design-based variance. Statements about groups with less service describe differences in recorded contact. The claims cannot separate disease, access, diagnosis, coding and claim completeness. Each comparison rests on the size of the difference and the sampled count shown beside each number. @tbl-reading explains what each type of number can support.
+
+```{r}
+#| label: tbl-reading
+#| tbl-cap: "What each class of number in the paper can bear"
+t_reading()
+```
+
+*Note.* The first rows draw on the checks in @sec-data-checks. *Source:* this study.

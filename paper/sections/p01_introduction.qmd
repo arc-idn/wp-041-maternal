@@ -1,0 +1,34 @@
+# Introduction {#sec-intro}
+
+## Maternal health and the national health insurance
+
+**Maternal deaths are concentrated among a few causes, and most arise from complications of pregnancy and childbirth.** Say and colleagues attributed `r N$say_haem$text` of maternal deaths worldwide between 2003 and 2009 to haemorrhage, `r N$say_hyp$text` to hypertensive disorders and `r N$say_sepsis$text` to sepsis [@say2014]. The World Health Organization defines a maternal near miss as a woman who nearly died of a complication in pregnancy, childbirth or the postpartum period and survived [@say2009]. Near-miss audits examine obstetric care quality in facilities, where maternal deaths are too rare to study alone [@say2009].
+
+**Caesarean delivery is the obstetric procedure that has risen fastest worldwide, and the rate of caesarean delivery is read with care.** Using data from 154 countries for 2010 to 2018, Betran and colleagues reported caesarean births for `r N$betran_cs$text` of women and found the rate had risen in all regions since 1990 [@betran2021]. The World Health Organization's statement on caesarean section rates records that the reference range of 10 to 15% proposed in 1985 became a widely used ideal rate. The statement also reports no association between population rates above 10% and lower maternal and newborn mortality [@betran2016]. The Robson classification assigns each delivery to one of ten groups by obstetric history, onset of labour, fetal lie, number of babies and gestational age. The classification allows rate comparisons across places and over time [@vogel2015].
+
+**Antenatal care is measured by the number and timing of contacts.** The 2016 World Health Organization guidelines raised the recommended minimum from four to eight antenatal contacts and set the first contact in the first trimester [@jiwani2020]. Anaemia is common in pregnancy. An estimated `r N$stevens_anaemia$text` of pregnant women worldwide were anaemic in 2011, according to Stevens and colleagues [@stevens2013].
+
+## The national health insurance scheme and maternal care
+
+**The national health insurance scheme covers most Indonesian women, and little is known from JKN claims about how the scheme serves mothers.** The social security agency BPJS Kesehatan has operated *Jaminan Kesehatan Nasional* (JKN) since 2014 [@agustina2019; @mboi2018]. Household surveys show associations between JKN and maternal care. Marthias and colleagues found that the introduction of JKN was associated with a level increase in crude antenatal care coverage, with an adjusted odds ratio of `r N$marthias_aor$text`, and with no significant increase in caesarean section [@marthias2022]. Lee and colleagues found that insured women were `r N$lee_hosp$text` more likely than uninsured women to deliver at a hospital [@lee2023]. Enrolment in JKN was associated with a higher prevalence of four or more antenatal visits of `r N$anindya_anc4$text` (95% confidence interval 4.8 to 9.39) [@anindya2020].
+
+**Claims describe care paid for by JKN, and a few studies have used claims to study childbirth.** The BPJS Kesehatan Sample Data contain a member sample and claims for the sampled members [@fatimah2025]. Putri and colleagues analysed hospital claims from 2022 and 2023 and found high, stable caesarean rates of about `r N$putri_cs$text`. Clinical risk was the strongest predictor of caesarean delivery. Non-clinical factors such as subsidised insurance status, inpatient class, referral pathway and private ownership also gained prominence after the 2023 recalibration of tariffs for the Indonesian case-base groups (INA-CBG) [@putri2026]. A maternal health programme manager at the Ministry of Health or a benefits manager at BPJS Kesehatan needs a single account of maternal care under JKN, readable in twenty minutes. The account should follow mothers over ten years, from antenatal contact through hospital care, delivery and spending.
+
+## What claims can and cannot show
+
+**Claims describe only mothers who reach a facility that submits a claim.** A mother appears in claims only when a facility records a diagnosis, a procedure group or a visit and submits a claim. Antenatal visits and normal deliveries with midwives and in primary care under capitation can leave no claim. Home births and care paid out of pocket leave no claim. The figures therefore describe a served population and cannot measure community coverage of maternal care. Claims do not record deaths outside hospital, so a maternal mortality ratio cannot be calculated. Claims do not code parity, onset of labour or gestational age, so a validated Robson classification cannot be built.
+
+**The BPJS Kesehatan Sample Data support a national description of care paid for by JKN through two complementary samples.** The regular sample, a one per cent household sample, supports trends and rates per 1,000 women of reproductive age. A maternal cohort drawn from members with maternal claims provides cross-sectional detail on diagnoses, stays, referral, mode of delivery and spending. The paper uses each sample for questions the sample can support (@sec-data-cohort).
+
+## Research questions
+
+The paper answers eight questions. Each question has one results section and a corresponding hypothesis in @sec-framework.
+
+1. **Size and trend.** How many mothers does JKN serve each year, how many deliveries does JKN pay for, and how has the caesarean ratio changed from 2015 to 2024?
+2. **Profile and geography.** Who are the served mothers by age, membership segment, ward class and island, and where do the mothers live?
+3. **Pathway.** At which level of care do mothers have contact with JKN, how do mothers reach hospital, and how far do mothers travel for care?
+4. **Reasons for care.** Which maternal conditions bring mothers to hospital, in which hospitals, and for how long?
+5. **Delivery, antenatal and postnatal care.** How do mothers give birth, how does the caesarean ratio differ between segments, ward classes, hospital classes and provinces, and how many antenatal and postnatal contacts do claims record?
+6. **Complications, comorbidity and deaths.** Which obstetric conditions and which other diseases do mothers carry, and how many mothers die in hospital?
+7. **Spending.** What does the scheme spend on maternal hospital care, for which services and for which mothers?
+8. **Inequality.** Is the care that mothers receive equal between membership segments, provinces and islands?
